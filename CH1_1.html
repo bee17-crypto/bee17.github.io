@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C語言快速入門筆記</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft JhengHei', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 2px;
+        }
+        
+        .chapter-info {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .chapter-title {
+            font-size: 1.8rem;
+            color: #3498db;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f4f8;
+        }
+        
+        .chapter-subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .chapter-highlight {
+            background: #f0f8ff;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 25px;
+        }
+        
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .notes-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #f0f4f8;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f4f8;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+        
+        .concept-card {
+            background: #f9fbfd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e1e5e9;
+            transition: all 0.3s ease;
+        }
+        
+        .concept-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-color: #3498db;
+        }
+        
+        .concept-title {
+            font-size: 1.2rem;
+            color: #3498db;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .concept-title i {
+            margin-right: 8px;
+        }
+        
+        .note-list {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+        
+        .note-list li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .note-list li:before {
+            content: "•";
+            color: #3498db;
+            position: absolute;
+            left: -20px;
+            font-weight: bold;
+        }
+        
+        .code-container {
+            background: #2c3e50;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .code-header {
+            background: #1a2530;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ecf0f1;
+            font-size: 0.9rem;
+        }
+        
+        .code-header button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.3s;
+        }
+        
+        .code-header button:hover {
+            background: #2980b9;
+        }
+        
+        pre {
+            margin: 0;
+            padding: 20px;
+            overflow-x: auto;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            height: fit-content;
+        }
+        
+        .sidebar-title {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f4f8;
+        }
+        
+        .chapter-nav {
+            list-style: none;
+        }
+        
+        .chapter-nav li {
+            margin-bottom: 12px;
+        }
+        
+        .chapter-nav a {
+            display: block;
+            padding: 12px 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 3px solid #3498db;
+        }
+        
+        .chapter-nav a:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+        }
+        
+        .chapter-nav a.active {
+            background: #e3f2fd;
+            font-weight: 600;
+            color: #3498db;
+        }
+        
+        .category-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .tag-programming { background: #3498db; color: white; }
+        .tag-important { background: #e74c3c; color: white; }
+        .tag-syntax { background: #2ecc71; color: white; }
+        .tag-example { background: #9b59b6; color: white; }
+        
+        .warning-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        
+        .tip-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        
+        .box-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .box-title i {
+            margin-right: 8px;
+        }
+        
+        .exercise-card {
+            background: #f9fbfd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .exercise-title {
+            font-size: 1.1rem;
+            color: #3498db;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .exercise-title i {
+            margin-right: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .function-explanation {
+            background: #f8f9fa;
+            border-left: 4px solid #6c757d;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+        
+        .func-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #495057;
+        }
+        
+        .func-desc {
+            color: #6c757d;
+        }
+        
+        .code-comment {
+            color: #6a9955;
+        }
+
+        .summary-section {
+            margin-top: 15px;
+        }
+        
+        .summary-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 15px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e1e5e9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-book"></i> C語言學習筆記</h1>
+            <p class="subtitle">記錄C語言核心概念、技巧和最佳實踐</p>
+        </header>
+        
+        <div class="chapter-info">
+            <h2 class="chapter-title">第1章：快速入門</h2>
+            <p class="chapter-subtitle">完整C程式範例 - 欄位重排工具</p>
+            
+            <div class="chapter-highlight">
+                <p><strong>核心重點：</strong> 本章通過一個完整的C程序示例（包含檔案輸入、字段重排）介紹main()函數、#include、#define、printf/scanf及字串處理的基本概念。特別強調輸入安全（gets與fgets的差異）。</p>
+            </div>
+            
+            <div class="tags">
+                <span class="category-tag tag-programming"><i class="fas fa-code"></i> 編程基礎</span>
+                <span class="category-tag tag-important"><i class="fas fa-exclamation-circle"></i> 重要概念</span>
+                <span class="category-tag tag-syntax"><i class="fas fa-cogs"></i> 語法結構</span>
+                <span class="category-tag tag-example"><i class="fas fa-laptop-code"></i> 完整範例</span>
+            </div>
+        </div>
+        
+        <div class="content-grid">
+            <div class="notes-container">
+                <!-- 核心概念總結 -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> 核心概念總結</h3>
+                    
+                    <div class="concept-card">
+                        <h4 class="concept-title"><i class="fas fa-cube"></i> 1.1 程式結構</h4>
+                        <ul class="note-list">
+                            <li><strong>註解：</strong> /* ... */，不可巢狀</li>
+                            <li><strong>預處理指令：</strong>
+                                <ul>
+                                    <li>#include // 包含標準 I/O 函式庫</li>
+                                    <li>#define MAX_COLS 20 // 定義符號常數（建議全大寫）</li>
+                                </ul>
+                            </li>
+                            <li><strong>函式原型：</strong> 宣告函式介面（參數型態、回傳值）
+                                <div class="code-container">
+                                    <div class="code-header">
+                                        <span>函數原型示例</span>
+                                        <button onclick="copyCode('code1')">複製代碼</button>
+                                    </div>
+                                    <pre><code class="c" id="code1">int read_column_numbers(int columns[], int max);</code></pre>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h4 class="concept-title"><i class="fas fa-keyboard"></i> 1.2 關鍵語法</h4>
+                        <ul class="note-list">
+                            <li><strong>main 函式：</strong> 程式進入點，回傳 int（EXIT_SUCCESS / EXIT_FAILURE）</li>
+                            <li><strong>字串：</strong> 以 '\0' 結尾的字元陣列</li>
+                            <li><strong>輸入 / 輸出函式：</strong>
+                                <ul>
+                                    <li>gets(input) → 已棄用（改用 fgets 防止溢位）</li>
+                                    <li>printf("Format: %d %s\n", num, str)：格式化輸出</li>
+                                    <li>scanf("%d", &var)：必須對變數加 &</li>
+                                </ul>
+                            </li>
+                            <li><strong>控制流程：</strong>
+                                <div class="code-container">
+                                    <div class="code-header">
+                                        <span>控制流程示例</span>
+                                        <button onclick="copyCode('code2')">複製代碼</button>
+                                    </div>
+                                    <pre><code class="c" id="code2">// 在條件中進行指定
+while ((ch = getchar()) != EOF) { ... } 
+
+// 用 == 比較，勿用 =
+if (num % 2 != 0) { ... }</code></pre>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h4 class="concept-title"><i class="fas fa-star"></i> 1.3 重要特性</h4>
+                        <ul class="note-list">
+                            <li><strong>陣列參數：</strong> 傳遞的是指標（函式內修改會影響原陣列）
+                                <div class="code-container">
+                                    <div class="code-header">
+                                        <span>陣列參數示例</span>
+                                        <button onclick="copyCode('code3')">複製代碼</button>
+                                    </div>
+                                    <pre><code class="c" id="code3">void rearrange(char *output, const char *input);</code></pre>
+                                </div>
+                            </li>
+                            <li><strong>const 修飾符：</strong> 防止意外修改（如 const int columns[]）</li>
+                            <li><strong>空敘述：</strong> 單獨分號 ; 用於無操作的迴圈本體
+                                <div class="code-container">
+                                    <div class="code-header">
+                                        <span>空語句示例</span>
+                                        <button onclick="copyCode('code4')">複製代碼</button>
+                                    </div>
+                                    <pre><code class="c" id="code4">// 跳過行尾字元
+while ((ch = getchar()) != '\n');</code></pre>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 新增的1.4總結部分 -->
+                    <div class="concept-card">
+                        <h4 class="concept-title"><i class="fas fa-list-alt"></i> 1.4 總結</h4>
+                        
+                        <div class="summary-section">
+                            <div class="summary-title">核心概念</div>
+                            <ul class="note-list">
+                                <li><strong>註解 (Comments)</strong>：使用 /* ... */ 來加入說明。</li>
+                                <li><strong>前置處理器 (Preprocessor)</strong>：#include 用來引入函式庫的標頭檔；#define 則用來給常數命名。</li>
+                                <li><strong>主函式 (Main Function)</strong>：每個 C 程式都必須有 main 函式，程式執行始於此。</li>
+                                <li><strong>參數傳遞 (Argument Passing)</strong>：
+                                    <ul>
+                                        <li>純量 (Scalar) 變數是傳值，只傳遞一份副本。</li>
+                                        <li>陣列 (Array) 是傳參考，直接操作原始陣列。</li>
+                                    </ul>
+                                </li>
+                                <li><strong>字串 (Strings)</strong>：是以空字元（NUL byte）結尾的字元序列。</li>
+                                <li><strong>輸入與輸出 (I/O)</strong>：
+                                    <ul>
+                                        <li>格式化：printf 用於輸出，scanf 用於輸入。</li>
+                                        <li>非格式化：getchar 和 putchar 用於單字元輸入和輸出。</li>
+                                    </ul>
+                                </li>
+                                <li><strong>控制流程 (Control Flow)</strong>：if 和 while 語句的用法與其他語言類似。</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="summary-section">
+                            <div class="summary-title">常見錯誤與注意事項</div>
+                            <ul class="note-list">
+                                <li><strong>scanf</strong>：
+                                    <ul>
+                                        <li>純量參數前必須加 & 符號。</li>
+                                        <li>不要使用 printf 的格式代碼。</li>
+                                    </ul>
+                                </li>
+                                <li><strong>運算符</strong>：
+                                    <ul>
+                                        <li>邏輯 AND 是 &&，不是 &。</li>
+                                        <li>比較相等是 ==，不是 =（賦值）。</li>
+                                    </ul>
+                                </li>
+                                <li><strong>陣列</strong>：使用陣列下標前，務必檢查其值，防止越界 (out of bounds)。</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="summary-section">
+                            <div class="summary-title">程式設計技巧</div>
+                            <ul class="note-list">
+                                <li>將函式原型等宣告放入 #include 檔案中，保持程式碼簡潔。</li>
+                                <li>用 #define 為常數命名，提高可讀性和可維護性。</li>
+                                <li>在 while 或 if 語句中可嵌套賦值操作。</li>
+                                <li>空循環體寫法：<code>while (condition);</code>。</li>
+                                <li>永遠檢查，確保沒有超出陣列邊界。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 完整程式範例 -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-code"></i> 完整程式範例</h3>
+                    
+                    <p>這個程式示範如何從輸入行中提取指定欄位並重新排列輸出，包含以下關鍵特性：</p>
+                    
+                    <div class="note-list">
+                        <li>使用 <code>fgets()</code> 安全讀取輸入行</li>
+                        <li>符號常數定義最大處理列數和輸入長度</li>
+                        <li>函數原型聲明</li>
+                        <li>錯誤處理和輸入驗證</li>
+                        <li>字串處理和記憶體安全操作</li>
+                    </div>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>欄位重排工具完整程式碼</span>
+                            <button onclick="copyCode('full-example')">複製代碼</button>
+                        </div>
+                        <pre><code class="c" id="full-example">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#define MAX_COLS  20    /* 最大處理列數 */
+#define MAX_INPUT 1000  /* 輸入/輸出行最大長度 */
+
+int read_column_numbers(int columns[], int max);
+void rearrange(char *output, char const *input, 
+               int n_columns, int const columns[]);
+
+int main(void)
+{
+    int n_columns;           /* 要處理的列數 */
+    int columns[MAX_COLS];   /* 需要處理的列 */
+    char input[MAX_INPUT];   /* 輸入行存儲 */
+    char output[MAX_INPUT];  /* 輸出行存儲 */
+    
+    /* 讀取列號列表 */
+    n_columns = read_column_numbers(columns, MAX_COLS);
+    
+    /* 讀取、處理並打印剩餘輸入行 */
+    while (fgets(input, MAX_INPUT, stdin) != NULL) {  // 修正：改用fgets替代gets
+        // 移除fgets添加的換行符
+        input[strcspn(input, "\n")] = '\0';
+        
+        printf("原始輸入 : %s\n", input);
+        rearrange(output, input, n_columns, columns);
+        printf("重排後的行: %s\n", output);
+    }
+    
+    return EXIT_SUCCESS;
+}
+
+/* 讀取列號列表，忽略超出指定最大值的部分 */
+int read_column_numbers(int columns[], int max)
+{
+    int num = 0;
+    int ch;
+    
+    /* 獲取數字，遇到EOF或負數時停止 */
+    while (num < max 
+           && scanf("%d", &columns[num]) == 1 
+           && columns[num] >= 0) {
+        num += 1;
+    }
+    
+    /* 確保有偶數個輸入（成對出現） */
+    if (num % 2 != 0) {
+        puts("最後的列號未成對。");
+        exit(EXIT_FAILURE);
+    }
+    
+    /* 丟棄包含最後一個數字的行的剩餘部分 */
+    while ((ch = getchar()) != EOF && ch != '\n')
+        ;
+    
+    return num;
+}
+
+/* 處理輸入行：連接指定列的字符 */
+void rearrange(char *output, char const *input, 
+               int n_columns, int const columns[])  // 修正：int 替代 in
+{
+    int col;        /* 列數組下標 */
+    int output_col; /* 輸出列計數器 */
+    int len;        /* 輸入行長度 */
+    
+    len = strlen(input);
+    output_col = 0;
+    output[0] = '\0';  // 安全初始化
+    
+    /* 處理每對列號 */
+    for (col = 0; col < n_columns; col += 2) {
+        int nchars = columns[col + 1] - columns[col] + 1;  // 修正：- 替代 –
+        
+        /* 如果輸入行不夠長或輸出數組已滿，結束 */
+        if (columns[col] >= len || output_col >= MAX_INPUT - 1) 
+            break;
+        
+        /* 如果輸出數組空間不足，只複製能容納的部分 */
+        if (output_col + nchars > MAX_INPUT - 1)  // 修正：- 替代 –
+            nchars = MAX_INPUT - output_col - 1;  // 修正：- 替代 –
+        
+        /* 複製相關數據 */
+        strncpy(output + output_col, input + columns[col], nchars);
+        output_col += nchars;
+    }
+    
+    output[output_col] = '\0';  // 確保NUL終止
+}</code></pre>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <div class="box-title"><i class="fas fa-lightbulb"></i> 程式使用說明</div>
+                        <p>1. 編譯程式後執行<br>
+                        2. 輸入要提取的欄位範圍（如：0 3 5 8）<br>
+                        3. 按Enter後輸入負數結束欄位輸入<br>
+                        4. 輸入任意文字行，程式將提取指定欄位<br>
+                        5. 按Ctrl+D（Unix/Linux）或Ctrl+Z（Windows）結束程式</p>
+                    </div>
+                </div>
+                
+                <!-- 函數功能解析 -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-cogs"></i> 函數功能解析</h3>
+                    
+                    <div class="function-explanation">
+                        <div class="func-title"><i class="fas fa-cube"></i> main() 函數</div>
+                        <div class="func-desc">
+                            <p>程式的入口點，負責：</p>
+                            <ul>
+                                <li>定義變數和陣列</li>
+                                <li>呼叫 read_column_numbers() 讀取欄位設定</li>
+                                <li>使用迴圈讀取並處理輸入行</li>
+                                <li>呼叫 rearrange() 函數處理欄位重排</li>
+                                <li>輸出原始輸入和處理後的結果</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="function-explanation">
+                        <div class="func-title"><i class="fas fa-cube"></i> read_column_numbers() 函數</div>
+                        <div class="func-desc">
+                            <p>讀取使用者輸入的欄位編號：</p>
+                            <ul>
+                                <li>參數：columns[]（存儲欄位號的陣列），max（最大列數）</li>
+                                <li>使用 scanf() 讀取整數直到遇到負數或EOF</li>
+                                <li>檢查輸入的欄位數是否為偶數（成對出現）</li>
+                                <li>清除輸入緩衝區中的剩餘內容</li>
+                                <li>返回實際讀取的欄位數</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="function-explanation">
+                        <div class="func-title"><i class="fas fa-cube"></i> rearrange() 函數</div>
+                        <div class="func-desc">
+                            <p>執行實際的欄位重排工作：</p>
+                            <ul>
+                                <li>參數：output（輸出緩衝區），input（輸入字串），n_columns（欄位數），columns[]（欄位陣列）</li>
+                                <li>計算輸入字串長度</li>
+                                <li>處理每對欄位範圍（起始位置和結束位置）</li>
+                                <li>計算要複製的字元數</li>
+                                <li>執行邊界檢查防止緩衝區溢出</li>
+                                <li>使用 strncpy() 安全複製字串片段</li>
+                                <li>確保輸出字串正確以NUL結尾</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 安全注意事項 -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-exclamation-triangle"></i> 安全注意事項</h3>
+                    
+                    <div class="warning-box">
+                        <div class="box-title"><i class="fas fa-shield-alt"></i> 輸入安全最佳實踐</div>
+                        <p>1. <strong>使用fgets替代gets</strong>：避免緩衝區溢出漏洞<br>
+                        2. <strong>邊界檢查</strong>：在複製前檢查輸出緩衝區空間<br>
+                        3. <strong>字串終止</strong>：確保輸出緩衝區以'\0'結尾<br>
+                        4. <strong>使用strncpy</strong>：限制複製的字元數量<br>
+                        5. <strong>清除輸入緩衝區</strong>：避免殘留資料影響後續輸入</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h4 class="concept-title"><i class="fas fa-bug"></i> 常見漏洞與修正</h4>
+                        <ul class="note-list">
+                            <li><strong>gets() 的危險性</strong>：原始範例中使用gets()，可能導致緩衝區溢出。修正：改用fgets()並移除換行符</li>
+                            <li><strong>陣列邊界檢查</strong>：在rearrange()函數中添加多個邊界檢查，防止緩衝區溢出</li>
+                            <li><strong>輸出緩衝區初始化</strong>：添加<code>output[0] = '\0'</code>確保安全</li>
+                            <li><strong>符號錯誤修正</strong>：將數學運算符號–替換為正確的-</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 注意事項 -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-exclamation-triangle"></i> C語言注意事項</h3>
+                    <ul class="note-list">
+                        <li><strong>scanf 缺少 &amp;：</strong> 非陣列參數必須加 &amp;（如 scanf("%d", &amp;num)）</li>
+                        <li><strong>printf/scanf 格式混用：</strong> %d 用於 int，%s 用於字串（勿混用）</li>
+                        <li><strong>邏輯運算子誤用：</strong> 邏輯與用 &amp;&amp;（非 &amp; 位元運算）</li>
+                        <li><strong>比較與指定混淆：</strong> 比較用 ==（如 if (x == 0)，勿寫成 if (x = 0)）</li>
+                        <li><strong>陣列越界：</strong> C 不檢查索引有效性，需自行驗證（如 if (index < MAX)）</li>
+                    </ul>
+                </div>
+                
+                <!-- 程式技巧 -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-magic"></i> C語言程式技巧</h3>
+                    <ul class="note-list">
+                        <li><strong>標頭檔管理：</strong> 將函式宣告放在 .h 檔，用 #include 引入</li>
+                        <li><strong>符號常數：</strong> 用 #define 取代數字常值（提高可維護性）</li>
+                        <li><strong>迴圈優化：</strong> 在條件中賦值以減少冗餘程式碼（如 while ((c = getchar()) ...)）</li>
+                        <li><strong>陣列邊界檢查：</strong>
+                            <div class="code-container">
+                                <div class="code-header">
+                                    <span>陣列邊界檢查示例</span>
+                                    <button onclick="copyCode('code5')">複製代碼</button>
+                                </div>
+                                <pre><code class="c" id="code5">if (output_col + nchars > MAX_INPUT - 1)
+    nchars = MAX_INPUT - output_col - 1; // 防溢位</code></pre>
+                            </div>
+                        </li>
+                        <li><strong>const 保護資料：</strong> 函式不修改參數時宣告為 const（如 const char *str）</li>
+                    </ul>
+                </div>
+                
+                <!-- 問題解答 -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-question-circle"></i> 問題解答</h3>
+                    <ul class="note-list">
+                        <li><strong>自由格式與規範：</strong> 縮排與空格提升可讀性，方便團隊協作</li>
+                        <li><strong>標頭檔優勢：</strong> 避免重複宣告，集中管理介面</li>
+                        <li><strong>#define 意義：</strong> 方便修改常數（如 MAX_SIZE），避免魔術數字</li>
+                        <li><strong>printf 格式：</strong> printf("%d %s %.2f\n", num, str, float_val)</li>
+                        <li><strong>scanf 讀取資料：</strong> scanf("%d %d %s", &amp;quantity, &amp;price, department)</li>
+                        <li><strong>不檢查陣列索引：</strong> 為效能犧牲安全性（需程式員負責）</li>
+                        <li><strong>strcpy 取代 strncpy：</strong> 可能導致目標陣列溢位（無長度控制）</li>
+                        <li><strong>gets 問題：</strong> 可能溢位（應用 fgets 取代）</li>
+                    </ul>
+                </div>
+                
+                <!-- 程式練習 -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-laptop-code"></i> 程式練習</h3>
+                    
+                    <div class="exercise-card">
+                        <h4 class="exercise-title"><i class="fas fa-code"></i> Hello World：</h4>
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>Hello World 示例</span>
+                                <button onclick="copyCode('code6')">複製代碼</button>
+                            </div>
+                            <pre><code class="c" id="code6">#include &lt;stdio.h&gt;
+int main() {
+    printf("Hello world!\n");
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h4 class="exercise-title"><i class="fas fa-code"></i> 行號列印（無行長限制）：</h4>
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>行號列印示例</span>
+                                <button onclick="copyCode('code7')">複製代碼</button>
+                            </div>
+                            <pre><code class="c" id="code7">char line[1000];
+int lineno = 0;
+while (fgets(line, sizeof(line), stdin) != NULL)
+    printf("%d: %s", ++lineno, line);</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h4 class="exercise-title"><i class="fas fa-code"></i> 校驗和計算：</h4>
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>校驗和計算示例</span>
+                                <button onclick="copyCode('code8')">複製代碼</button>
+                            </div>
+                            <pre><code class="c" id="code8">signed char checksum = -1;
+char ch;
+while ((ch = getchar()) != EOF) {
+    putchar(ch);
+    checksum += ch;
+}
+printf("\n%d\n", checksum);</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h4 class="exercise-title"><i class="fas fa-code"></i> 最長行輸出（假設行 ≤ 1000 字元）：</h4>
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>最長行輸出示例</span>
+                                <button onclick="copyCode('code9')">複製代碼</button>
+                            </div>
+                            <pre><code class="c" id="code9">char input[1000], longest[1000];
+int max_len = 0;
+while (fgets(input, sizeof(input), stdin) != NULL) {
+    int len = strlen(input);
+    if (len > max_len) {
+        max_len = len;
+        strcpy(longest, input);
+    }
+}
+printf("Longest: %s", longest);</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h4 class="exercise-title"><i class="fas fa-code"></i> 亂序列處理（修改 rearrange）：</h4>
+                        <p>對欄號陣列排序後再處理（如冒泡排序）</p>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h4 class="exercise-title"><i class="fas fa-code"></i> 奇數欄支援（修改 read_column_numbers）：</h4>
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>奇數欄支持示例</span>
+                                <button onclick="copyCode('code10')">複製代碼</button>
+                            </div>
+                            <pre><code class="c" id="code10">if (num % 2 != 0) {
+    columns[num] = len - 1; // 最後一欄到行尾
+    num++;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <h3 class="sidebar-title">章節導航</h3>
+                <ul class="chapter-nav">
+                    <li><a href="#" class="active">第1章：快速入門</a></li>
+                    <li><a href="#">第2章：基本資料類型</a></li>
+                    <li><a href="#">第3章：控制流程</a></li>
+                    <li><a href="#">第4章：函數與程序</a></li>
+                    <li><a href="#">第5章：陣列與指標</a></li>
+                    <li><a href="#">第6章：結構與聯合</a></li>
+                    <li><a href="#">第7章：記憶體管理</a></li>
+                    <li><a href="#">第8章：檔案I/O</a></li>
+                    <li><a href="#">第9章：預處理器</a></li>
+                    <li><a href="#">第10章：進階主題</a></li>
+                </ul>
+                
+                <h3 class="sidebar-title" style="margin-top: 30px;">重點提示</h3>
+                <div class="tip-box">
+                    <div class="box-title"><i class="fas fa-lightbulb"></i> 本章重點</div>
+                    <p>1. 程式基本結構：main函數、預處理指令<br>
+                    2. 安全輸入輸出：fgets優於gets<br>
+                    3. 字串處理：以'\0'結尾<br>
+                    4. 函數原型：提前聲明函數介面<br>
+                    5. 符號常數：提高程式可維護性</p>
+                </div>
+                
+                <div class="warning-box">
+                    <div class="box-title"><i class="fas fa-exclamation-triangle"></i> 常見錯誤</div>
+                    <p>1. scanf忘記加&amp;符號<br>
+                    2. 比較運算符(==)誤用為賦值運算符(=)<br>
+                    3. 使用不安全的gets函數<br>
+                    4. 陣列索引越界<br>
+                    5. 字串未正確終止</p>
+                </div>
+                
+                <h3 class="sidebar-title" style="margin-top: 30px;">程式執行結果</h3>
+                <div class="function-explanation">
+                    <div class="func-title"><i class="fas fa-terminal"></i> 範例輸入輸出</div>
+                    <div class="func-desc">
+                        <p><strong>輸入欄位：</strong> 0 3 7 9</p>
+                        <p><strong>輸入文字：</strong> HelloWorldProgram</p>
+                        <p><strong>輸出結果：</strong></p>
+                        <pre style="background: #f5f5f5; padding: 10px; border-radius: 5px;">
+原始輸入 : HelloWorldProgram
+重排後的行: Hellogram</pre>
+                        <p><strong>說明：</strong> 提取0-3和7-9位置的字元</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>C語言學習筆記 &copy; 2023 | 第1章：快速入門</p>
+            <p>本筆記僅用於學習目的，轉載請註明出處</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script>
+        // 初始化代码高亮
+        hljs.highlightAll();
+        
+        // 复制代码功能
+        function copyCode(id) {
+            const codeElement = document.getElementById(id);
+            const textArea = document.createElement('textarea');
+            textArea.value = codeElement.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            // 显示复制成功提示
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = '已複製!';
+            setTimeout(() => {
+                button.textContent = originalText;
+            }, 1500);
+        }
+        
+        // 章节导航激活状态
+        document.querySelectorAll('.chapter-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.chapter-nav a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
